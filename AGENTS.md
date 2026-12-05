@@ -22,13 +22,16 @@ only through the Next.js server code, never from the browser (see ledger ADR-000
 
 ## Database
 
-- Migrate: `node scripts/migrate.mjs` (applies new files in `db/migrations/`).
-- Seed: `node scripts/seed.mjs` (adds the one seeded project).
-- Both read `DATABASE_URL` from the shell. To use a git-ignored `.env.local`,
-  run `node --env-file=.env.local scripts/migrate.mjs` (same for seed).
+- Migrate: `npm run db:migrate` (applies new files in `db/migrations/`).
+- Seed: `npm run db:seed` (adds the one seeded project).
+- Both read `DATABASE_URL` from the shell. Node does not load `.env.local`
+  by itself: export the variable first.
 - Migrations are plain SQL in `db/migrations/`. Never edit a file that has run.
 - Tests need `TEST_DATABASE_URL` in the shell: a separate, migrated and seeded
   test database. Without it the test run fails.
+- Install exception: story S1 ran `npm install --save-exact pg @types/pg` once
+  (approved 2026-12-05). `@types/pg` stays under dependencies, as decided
+  2026-12-05. Every later step uses `npm ci`. Never run `npm install` in a story.
 
 ## Conventions
 
