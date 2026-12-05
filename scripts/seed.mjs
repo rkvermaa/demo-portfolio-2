@@ -1,5 +1,5 @@
 // Runs db/seed.sql against the database in DATABASE_URL. Run: npm run db:seed
-// Reads DATABASE_URL from the shell or from a git-ignored .env.local (passed by the caller).
+// Reads DATABASE_URL from the shell only: export DATABASE_URL before you run it.
 import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
@@ -9,7 +9,7 @@ const { Client } = pg;
 
 const databaseUrl = process.env.DATABASE_URL;
 if (!databaseUrl) {
-  console.error("DATABASE_URL is not set. Set it in the shell or in .env.local.");
+  console.error("DATABASE_URL is not set. Export DATABASE_URL in the shell, then run the script again.");
   process.exit(1);
 }
 
