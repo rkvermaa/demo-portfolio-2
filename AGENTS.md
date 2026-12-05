@@ -20,6 +20,16 @@ only through the Next.js server code, never from the browser (see ledger ADR-000
 - Build: `npm run build`
 - Dev server (local only): `npm run dev`
 
+## Database
+
+- Migrate: `node scripts/migrate.mjs` (applies new files in `db/migrations/`).
+- Seed: `node scripts/seed.mjs` (adds the one seeded project).
+- Both read `DATABASE_URL` from the shell. To use a git-ignored `.env.local`,
+  run `node --env-file=.env.local scripts/migrate.mjs` (same for seed).
+- Migrations are plain SQL in `db/migrations/`. Never edit a file that has run.
+- Tests need `TEST_DATABASE_URL` in the shell: a separate, migrated and seeded
+  test database. Without it the test run fails.
+
 ## Conventions
 
 - TypeScript with `strict` on. Do not use `any` without a reason in a comment.
